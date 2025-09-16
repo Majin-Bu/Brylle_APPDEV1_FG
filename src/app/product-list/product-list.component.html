@@ -1,0 +1,36 @@
+<div class="mb-3">
+    <input type="text" [(ngModel)]="searchText" class="form-control" placeholder="Search products...">
+  </div>
+  
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of filteredProducts">
+        <td>{{ product.name }}</td>
+        <td>{{ product.price }}</td>
+        <td>
+          <span *ngIf="product.stock > 0; else outOfStock">
+            {{ product.stock }}
+          </span>
+          <ng-template #outOfStock>
+            <span class="text-danger fw-bold">OUT OF STOCK</span>
+          </ng-template>
+        </td>
+        <td>
+          <button class="btn btn-sm btn-primary"
+            *ngIf="product.stock > 0"
+            (click)="addToCart(product)">
+            Add to Cart
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
